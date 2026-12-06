@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="MD. Abdullah — Web Developer & Digital Marketer. Explore selected projects, skills and services.">
+  <meta name="keywords" content="MD Abdullah, Web Developer, Digital Marketer, WordPress, React, SEO, Bangladesh">
+  <meta property="og:title" content="MD. Abdullah | Web Developer & Digital Marketer">
+  <meta property="og:description" content="Building digital experiences with web development, design and digital marketing.">
+  <title>MD. Abdullah — Web Developer & Digital Marketer</title>
+  <style>
+    :root {
+      --bg: #080d1b; --bg2: #0d1426; --panel: rgba(17, 27, 48, .78);
+      --gold: #d8b56d; --gold2: #f1d79b; --text: #f4f1e9;
+      --muted: #aab2c2; --line: rgba(216,181,109,.2);
+      --shadow: 0 24px 70px rgba(0,0,0,.35); --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      background: radial-gradient(ellipse at 80% 5%, rgba(35,58,98,.35), transparent 35%),
+                  radial-gradient(ellipse at 5% 40%, rgba(145,106,48,.10), transparent 30%), var(--bg);
+      color: var(--text); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.14; z-index:-1;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 54px 54px; mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    .container { width:min(1160px, calc(100% - 44px)); margin:auto; }
+    .gold { color:var(--gold2); }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font-size:.72rem; font-weight:800; }
+    .section { padding:105px 0; }
+    .section-head { max-width:660px; margin-bottom:42px; }
+    .section-head h2 { font-size:clamp(2rem, 4vw, 3.35rem); line-height:1.12; letter-spacing:-.04em; margin:12px 0 15px; }
+    .section-head p, .muted { color:var(--muted); }
+    .gradient-text { background:linear-gradient(110deg,#fff 5%,var(--gold2) 55%,#b58a45); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 20px; border-radius:999px; border:1px solid var(--line); color:var(--text); font-weight:700; transition:.25s; cursor:pointer; background:transparent; }
+    .btn.primary { background:linear-gradient(135deg,var(--gold2),#b98d49); color:#151725; border-color:transparent; box-shadow:0 10px 30px rgba(216,181,109,.18); }
+    .btn:hover { transform:translateY(-3px); border-color:var(--gold); box-shadow:0 12px 30px rgba(0,0,0,.2); }
+    header { position:fixed; inset:0 0 auto; z-index:100; background:rgba(8,13,27,.78); backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,.06); }
+    nav { height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-weight:900; letter-spacing:.08em; font-size:1.02rem; }
+    .brand span { color:var(--gold); }
+    .nav-links { display:flex; align-items:center; gap:27px; color:#c4cada; font-size:.88rem; }
+    .nav-links a:hover { color:var(--gold2); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .menu-btn { display:none; border:1px solid var(--line); color:var(--text); background:transparent; border-radius:12px; padding:8px 11px; cursor:pointer; }
+    .hero { min-height:100vh; display:flex; align-items:center; padding:140px 0 80px; position:relative; }
+    .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:60px; }
+    .hero-copy .eyebrow { margin-bottom:20px; }
+    h1 { font-size:clamp(3.1rem, 7vw, 6.6rem); line-height:.98; letter-spacing:-.075em; max-width:760px; }
+    .hero-copy .role { font-size:clamp(1.05rem,2vw,1.35rem); color:#d6d9e2; margin:25px 0 14px; }
+    .hero-copy .intro { color:var(--muted); max-width:570px; font-size:1.02rem; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .hero-meta { display:flex; gap:24px; flex-wrap:wrap; margin-top:38px; color:var(--muted); font-size:.86rem; }
+    .hero-meta span { display:flex; align-items:center; gap:8px; }
+    .hero-meta i { width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); }
+    .portrait-wrap { position:relative; width:min(100%,430px); margin:auto; }
+    .portrait-glow { position:absolute; inset:10% -5%; background:radial-gradient(ellipse,rgba(216,181,109,.22),transparent 65%); filter:blur(25px); }
+    .portrait-frame { position:relative; aspect-ratio: .82; border:1px solid rgba(216,181,109,.45); border-radius:220px 220px 30px 30px; padding:12px; background:linear-gradient(145deg,rgba(216,181,109,.18),rgba(255,255,255,.02)); box-shadow:var(--shadow); transform:rotate(1.5deg); }
+    .portrait-frame img { width:100%; height:100%; object-fit:cover; object-position:center 25%; border-radius:210px 210px 22px 22px; display:block; background:linear-gradient(145deg,#263653,#111827); }
+    .photo-fallback { position:absolute; inset:12px; border-radius:210px 210px 22px 22px; display:none; align-items:center; justify-content:center; flex-direction:column; gap:10px; background:linear-gradient(145deg,#263653,#111827); color:var(--gold2); text-align:center; }
+    .photo-fallback strong { font-size:4rem; letter-spacing:-.08em; }
+    .photo-fallback small { color:#c4cada; }
+    .portrait-tag { position:absolute; bottom:28px; left:-35px; padding:13px 17px; background:#111a2d; border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow); font-size:.84rem; }
+    .portrait-tag b { color:var(--gold2); display:block; }
+    .scroll-note { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); color:#798397; font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:55px; align-items:start; }
+    .about-card { padding:30px; border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .about-card .big-mark { font-size:4rem; color:var(--gold); line-height:1; margin-bottom:20px; }
+    .about-copy h3 { font-size:1.65rem; margin-bottom:14px; }
+    .about-copy p { color:var(--muted); margin-bottom:14px; }
+    .detail-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+    .detail { padding:13px 15px; border-radius:13px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.06); }
+    .detail small { color:var(--muted); display:block; font-size:.72rem; }
+    .detail b { font-size:.9rem; }
+    .skills-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .skill { border:1px solid rgba(255,255,255,.08); background:var(--panel); border-radius:15px; padding:17px; color:#dce1eb; transition:.25s; }
+    .skill:hover { border-color:var(--gold); transform:translateY(-4px); color:var(--gold2); }
+    .skill small { display:block; color:var(--muted); font-size:.72rem; margin-top:3px; }
+    .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .project { border:1px solid var(--line); background:linear-gradient(150deg,rgba(23,36,60,.85),rgba(12,19,34,.92)); padding:25px; border-radius:20px; min-height:260px; display:flex; flex-direction:column; transition:.3s; }
+    .project:hover { transform:translateY(-7px); border-color:rgba(216,181,109,.65); box-shadow:var(--shadow); }
+    .project-no { color:var(--gold); font-size:.78rem; letter-spacing:.15em; }
+    .project h3 { font-size:1.35rem; margin:20px 0 9px; }
+    .project p { color:var(--muted); font-size:.9rem; }
+    .project .tags { display:flex; gap:7px; flex-wrap:wrap; margin-top:auto; padding-top:22px; }
+    .tag { font-size:.7rem; color:#e5d2a9; border:1px solid var(--line); border-radius:999px; padding:5px 9px; }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .service { padding:26px; border-radius:20px; border:1px solid rgba(255,255,255,.08); background:var(--panel); }
+    .service .icon { font-size:1.6rem; color:var(--gold); }
+    .service h3 { margin:15px 0 8px; }
+    .service p { color:var(--muted); font-size:.9rem; }
+    .contact-panel { display:grid; grid-template-columns:.9fr 1.1fr; gap:40px; padding:40px; border:1px solid var(--line); background:linear-gradient(130deg,rgba(26,40,66,.9),rgba(12,19,34,.9)); border-radius:26px; }
+    .contact-panel h2 { font-size:clamp(2rem,4vw,3rem); line-height:1.1; margin:12px 0 15px; }
+    .contact-info { color:var(--muted); }
+    .contact-info p { margin:14px 0; }
+    form { display:grid; gap:12px; }
+    input, textarea { width:100%; padding:14px 16px; border:1px solid rgba(255,255,255,.12); background:rgba(4,9,19,.5); color:var(--text); border-radius:12px; outline:none; font:inherit; }
+    input:focus, textarea:focus { border-color:var(--gold); }
+    textarea { min-height:125px; resize:vertical; }
+    footer { padding:30px 0; border-top:1px solid rgba(255,255,255,.07); color:var(--muted); font-size:.82rem; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .socials { display:flex; gap:15px; }
+    .socials a:hover { color:var(--gold2); }
+    .whatsapp { position:fixed; right:22px; bottom:22px; z-index:90; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:#1fae65; color:white; font-size:1.45rem; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+    .to-top { position:fixed; right:27px; bottom:88px; z-index:90; opacity:0; pointer-events:none; transition:.25s; border:1px solid var(--line); background:#111a2d; color:var(--gold2); border-radius:50%; width:42px; height:42px; cursor:pointer; }
+    .to-top.show { opacity:1; pointer-events:auto; }
+    .reveal { opacity:0; transform:translateY(25px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .cursor-glow { position:fixed; width:260px; height:260px; border-radius:50%; pointer-events:none; background:radial-gradient(circle,rgba(216,181,109,.055),transparent 68%); transform:translate(-50%,-50%); z-index:-1; }
+    @media (max-width:900px) {
+      .hero-grid { gap:35px; grid-template-columns:1fr .8fr; }
+      .skills-grid { grid-template-columns:repeat(3,1fr); }
+      .project-grid,.services-grid { grid-template-columns:repeat(2,1fr); }
+      .nav-links { gap:15px; }
+    }
+    @media (max-width:700px) {
+      .container { width:min(100% - 32px,560px); }
+      .section { padding:76px 0; }
+      nav { height:68px; }
+      .menu-btn { display:block; }
+      .nav-links { display:none; position:absolute; top:68px; left:16px; right:16px; padding:18px; background:#101a2d; border:1px solid var(--line); border-radius:16px; flex-direction:column; align-items:stretch; gap:13px; }
+      .nav-links.open { display:flex; }
+      .nav-actions .btn { display:none; }
+      .hero { min-height:auto; padding:125px 0 85px; }
+      .hero-grid { grid-template-columns:1fr; text-align:center; gap:45px; }
+      .hero-copy .intro { margin:auto; }
+      .hero-buttons,.hero-meta { justify-content:center; }
+      .portrait-wrap { width:min(78%,330px); }
+      .portrait-tag { left:-24px; }
+      .scroll-note { display:none; }
+      .about-grid,.contact-panel { grid-template-columns:1fr; }
+      .skills-grid { grid-template-columns:repeat(2,1fr); }
+      .project-grid,.services-grid { grid-template-columns:1fr; }
+      .contact-panel { padding:25px; }
+      .detail-list { grid-template-columns:1fr 1fr; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">MD. <span>ABDULLAH</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="#contact">Let's Talk ↗</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Independent Creator · Bangladesh</div>
+          <h1>Ideas into<br><span class="gradient-text">Digital Impact.</span></h1>
+          <p class="role">I'm <strong>MD. Abdullah</strong> — Web Developer &amp; Digital Marketer.</p>
+          <p class="intro">I build useful digital experiences and help brands grow online through web development, creative problem-solving and digital marketing.</p>
+          <div class="hero-buttons">
+            <a class="btn primary" href="#projects">Explore My Work <span>↗</span></a>
+            <a class="btn" href="#contact">Get In Touch</a>
+          </div>
+          <div class="hero-meta">
+            <span><i></i> Based in Netrokona, Bangladesh</span>
+            <span><i></i> Bangla · English</span>
+          </div>
+        </div>
+        <div class="portrait-wrap reveal">
+          <div class="portrait-glow"></div>
+          <div class="portrait-frame">
+            <img src="abdullah-profile.jpg" alt="Portrait of MD. Abdullah" id="profilePhoto">
+            <div class="photo-fallback" id="photoFallback"><strong>MA.</strong><small>Add your portrait as<br>abdullah-profile.jpg</small></div>
+          </div>
+          <div class="portrait-tag"><b>Web · Marketing · Creativity</b><span class="muted">Turning ideas into experiences</span></div>
+        </div>
+      </div>
+      <div class="scroll-note">Scroll to explore ↓</div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-card reveal">
+          <div class="big-mark">“</div>
+          <p class="eyebrow">A little about me</p>
+          <h3>Curious mind.<br><span class="gold">Digital builder.</span></h3>
+          <p class="muted">I enjoy learning, creating and turning practical ideas into digital products.</p>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">Who I Am</p>
+          <h2 class="gradient-text" style="font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:12px 0 18px;">Building for the web, thinking about growth.</h2>
+          <p>I'm MD. Abdullah, a Web Developer &amp; Digital Marketer from Netrokona, Bangladesh. My interests include building responsive websites, working with WordPress and modern web technologies, and helping businesses connect with people online.</p>
+          <p>I have worked on personal, learning, freelance and client projects. I believe in honest work, continuous improvement and creating things that solve real problems.</p>
+          <div class="detail-list">
+            <div class="detail"><small>Name</small><b>MD. Abdullah</b></div>
+            <div class="detail"><small>Location</small><b>Netrokona, Bangladesh</b></div>
+            <div class="detail"><small>Focus</small><b>Web &amp; Digital Marketing</b></div>
+            <div class="detail"><small>Languages</small><b>Bangla &amp; English</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">My capabilities</p>
+          <h2>Skills I use to <span class="gradient-text">create & grow.</span></h2>
+          <p>A mix of development, marketing, design and modern AI-assisted workflows. Skills are presented as areas of experience, not ranked scores.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill reveal">HTML &amp; CSS<small>Web foundations</small></div>
+          <div class="skill reveal">JavaScript<small>Interactive websites</small></div>
+          <div class="skill reveal">React.js &amp; Next.js<small>Frontend development</small></div>
+          <div class="skill reveal">WordPress<small>CMS &amp; websites</small></div>
+          <div class="skill reveal">WooCommerce<small>E-commerce</small></div>
+          <div class="skill reveal">PHP &amp; Firebase<small>Web functionality</small></div>
+          <div class="skill reveal">Responsive Design<small>Mobile-first layouts</small></div>
+          <div class="skill reveal">SEO<small>Search visibility</small></div>
+          <div class="skill reveal">Google Ads<small>Paid campaigns</small></div>
+          <div class="skill reveal">Facebook Marketing<small>Social growth</small></div>
+          <div class="skill reveal">Content &amp; Email Marketing<small>Audience engagement</small></div>
+          <div class="skill reveal">Lead Generation<small>Prospect research</small></div>
+          <div class="skill reveal">UI/UX Design<small>Figma &amp; design thinking</small></div>
+          <div class="skill reveal">Adobe Photoshop<small>Image editing</small></div>
+          <div class="skill reveal">Adobe Illustrator<small>Vector &amp; logo design</small></div>
+          <div class="skill reveal">Canva Design<small>Creative content</small></div>
+          <div class="skill reveal">AI Tools &amp; Prompting<small>ChatGPT, Claude, Google AI Studio</small></div>
+          <div class="skill reveal">Project &amp; Client Communication<small>Planning and collaboration</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Selected work</p>
+          <h2>Ideas made <span class="gradient-text">real.</span></h2>
+          <p>A selection of projects I've built or worked on. Explore the concepts and current project links below.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project reveal">
+            <span class="project-no">01 / WEB APPLICATION</span>
+            <h3>Mess Management Web App</h3>
+            <p>A web app concept for organizing mess-related information and everyday management tasks.</p>
+            <div class="tags"><span class="tag">Web App</span><span class="tag">Management</span><span class="tag">Firebase</span></div>
+          </article>
+          <article class="project reveal">
+            <span class="project-no">02 / AI &amp; SECURITY</span>
+            <h3>AI Link Intelligence</h3>
+            <p>An AI-focused link intelligence and security platform concept designed to help users assess links.</p>
+            <div class="tags"><span class="tag">AI</span><span class="tag">Security</span><span class="tag">Web Platform</span></div>
+          </article>
+          <article class="project reveal">
+            <span class="project-no">03 / E-COMMERCE</span>
+            <h3>Abdullah Nexora</h3>
+            <p>A fashion and clothing e-commerce brand concept focused on product presentation and online selling.</p>
+            <div class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">E-commerce</span></div>
+          </article>
+          <article class="project reveal">
+            <span class="project-no">04 / CONTENT</span>
+            <h3>Bangla Books</h3>
+            <p>A Bangla-focused web project for presenting book-related content and resources.</p>
+            <div class="tags"><span class="tag">Website</span><span class="tag">Bangla</span></div>
+            <div style="margin-top:15px"><a class="gold" href="https://banglabooks.site.je" target="_blank" rel="noopener">Visit project ↗</a></div>
+          </article>
+          <article class="project reveal">
+            <span class="project-no">05 / NEWS PLATFORM</span>
+            <h3>Janamat Bangla</h3>
+            <p>A Bangla and English global news website concept for presenting news content to a wider audience.</p>
+            <div class="tags"><span class="tag">News</span><span class="tag">Firebase Hosting</span></div>
+            <div style="margin-top:15px"><a class="gold" href="https://janamat-bangla.web.app/" target="_blank" rel="noopener">Visit project ↗</a></div>
+          </article>
+          <article class="project reveal">
+            <span class="project-no">06 / TECH CONTENT</span>
+            <h3>Bangla Tech</h3>
+            <p>A technology-focused content project intended to make useful tech topics more accessible in Bangla.</p>
+            <div class="tags"><span class="tag">Technology</span><span class="tag">Content</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What I can help with</p>
+          <h2>Services built around <span class="gradient-text">your goals.</span></h2>
+          <p>Practical digital services for individuals, creators and growing businesses.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal"><div class="icon">⌘</div><h3>Website Development</h3><p>Responsive business websites, landing pages and web experiences built around your needs.</p></article>
+          <article class="service reveal"><div class="icon">◈</div><h3>WordPress &amp; E-commerce</h3><p>WordPress websites and WooCommerce store setup, customization and product presentation.</p></article>
+          <article class="service reveal"><div class="icon">↗</div><h3>Digital Marketing</h3><p>Support with SEO, social media marketing, content strategy and online campaign planning.</p></article>
+          <article class="service reveal"><div class="icon">◎</div><h3>UI/UX &amp; Creative Design</h3><p>Clean interface ideas, visual assets and design support for digital products and brands.</p></article>
+          <article class="service reveal"><div class="icon">✳</div><h3>AI-assisted Solutions</h3><p>Exploring practical AI tools and workflows to support research, content and web projects.</p></article>
+          <article class="service reveal"><div class="icon">◇</div><h3>Research &amp; Lead Generation</h3><p>Organized online research and prospect information gathering for business outreach.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="eyebrow">Let's work together</p>
+            <h2>Have a project in <span class="gradient-text">mind?</span></h2>
+            <p class="contact-info">Tell me what you're planning. Share a little about your idea and I'll get back to you.</p>
+            <div class="contact-info" style="margin-top:25px">
+              <p>📍 Netrokona, Mymensingh, Bangladesh</p>
+              <p>✉️ Add your email address here</p>
+              <p>💬 Add your WhatsApp number in the setup notes below</p>
+            </div>
+          </div>
+          <form id="contactForm">
+            <input id="name" name="name" placeholder="Your name" required>
+            <input id="email" name="email" type="email" placeholder="Your email address" required>
+            <input id="subject" name="subject" placeholder="Subject">
+            <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+            <button class="btn primary" type="submit">Prepare Email Message ↗</button>
+            <small class="muted">This form opens your email app. It does not store or send messages by itself.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© <span id="year"></span> MD. Abdullah. All rights reserved.</span>
+      <div class="socials"><a href="#contact">Contact</a><a href="#projects">Projects</a><a href="#home">Back to top ↑</a></div>
+      <span>Designed with purpose · Royal Navy &amp; Gold</span>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <!-- Replace 8801XXXXXXXXX with your WhatsApp number, including country code, without + or spaces. -->
+  <a class="whatsapp" href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">◉</a>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    // Reveal elements as they enter the viewport
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Profile image fallback if the image file has not been added yet
+    const profilePhoto = document.getElementById('profilePhoto');
+    profilePhoto.addEventListener('error', () => {
+      profilePhoto.style.display = 'none';
+      document.getElementById('photoFallback').style.display = 'flex';
+    });
+
+    // Contact form: prepare an email draft. Replace the address below with your real email.
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const recipient = 'YOUR-EMAIL@example.com'; // TODO: replace with your email address
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim() || 'Portfolio project enquiry';
+      const message = document.getElementById('message').value.trim();
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Back-to-top button and subtle cursor light
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 500));
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('pointermove', event => {
+      glow.style.left = event.clientX + 'px';
+      glow.style.top = event.clientY + 'px';
+    }, { passive: true });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
