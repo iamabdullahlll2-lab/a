@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iamabdullahlll2-lab.github.io/a/sitemap.xml
